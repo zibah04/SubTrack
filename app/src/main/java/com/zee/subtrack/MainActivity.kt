@@ -145,7 +145,7 @@ fun SubTrackApp() {
                 val paidAt = date.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
                 val base = if (membership.nextDueDate > paidAt) membership.nextDueDate else paidAt
                 val nextDue = addBillingMonths(base, months, sub.billingDay)
-                dao.insertPayment(Payment(membershipId = membership.id, amount = (amount * 100).toLong(), months = months, paidAt = paidAt, coverageStart = base, coverageEnd = nextDue, note = note.trim()))
+                dao.insertPayment(Payment(membershipId = membership.id, amount = kotlin.math.round(amount * 100).toLong(), months = months, paidAt = paidAt, coverageStart = base, coverageEnd = nextDue, note = note.trim()))
                 dao.updateMembership(membership.copy(nextDueDate = nextDue, lastAmount = (amount * 100).toLong(), active = true))
                 ReminderScheduler.schedule(context, membership.id, "${person.name} · ${sub.name}", nextDue)
                 snack = "Payment saved · due ${formatDate(nextDue)}"
@@ -359,7 +359,7 @@ private fun Field(value: String, onValue: (String) -> Unit, label: String, modif
 
 @Composable
 private fun DialogShell(title: String, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    AlertDialog(onDismissRequest = onDismiss, title = { Text(title, color = Ink, fontWeight = FontWeight.Bold) }, text = { Column(verticalArrangement = Arrangement.spacedBy(10.dp), content = content) }, confirmButton = {}, dismissButton = { TextButton(onClick = onDismiss) { Text("Close") } }, containerColor = Color.White, shape = RoundedCornerShape(24.dp))
+    AlertDialog(onDismissRequest = onDismiss, title = { Text(title, color = Ink, fontWeight = FontWeight.Bold) }, text = { Column(Modifier.heightIn(max = 560.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp), content = content) }, confirmButton = {}, dismissButton = { TextButton(onClick = onDismiss) { Text("Close") } }, containerColor = Color.White, shape = RoundedCornerShape(24.dp))
 }
 
 @Composable
