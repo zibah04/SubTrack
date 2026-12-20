@@ -24,3 +24,7 @@ Open the Android project in Android Studio and allow Gradle sync to complete. Th
 ## License
 
 No license has been selected yet. All rights reserved unless a license is added in a later commit.
+
+## Automated build
+
+GitHub Actions builds a debug APK on pushes to `main` and pull requests. The APK is uploaded as a workflow artifact when the build succeeds.
